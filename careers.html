@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Careers — Solasta Life Sciences</title>
+    <meta name="description"
+        content="Join the Solasta Life Sciences team. We hire exceptionally talented individuals and offer high-growth opportunities in the pharmaceutical sector." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="global.css" />
+    <style>
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   CAREERS PAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .careers-layout {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .careers-info {
+            position: sticky;
+            top: 110px;
+        }
+
+        .careers-info h2 {
+            margin-bottom: 20px;
+        }
+
+        .careers-info>p {
+            font-size: 0.94rem;
+            color: var(--slate);
+            line-height: 1.8;
+            margin-bottom: 36px;
+        }
+
+        .perks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .perk-card {
+            padding: 20px;
+            border-radius: 14px;
+            background: var(--off-white);
+            border: 1px solid rgba(14, 165, 233, 0.08);
+            transition: border-color var(--t200), box-shadow var(--t200);
+        }
+
+        .perk-card:hover {
+            border-color: rgba(14, 165, 233, 0.22);
+            box-shadow: var(--card-shadow);
+        }
+
+        .perk-card__icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .perk-card__title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .perk-card__text {
+            font-size: 0.78rem;
+            color: var(--slate-muted);
+            line-height: 1.5;
+        }
+
+        /* ── Application Form ── */
+        .careers-form-wrap {
+            background: var(--white);
+            border: 1px solid rgba(14, 165, 233, 0.10);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .careers-form-wrap h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 32px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(14, 165, 233, 0.10);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--slate-muted);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            color: var(--navy);
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(14, 165, 233, 0.15);
+            background: var(--off-white);
+            outline: none;
+            transition: border-color var(--t200), box-shadow var(--t200);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--slate-muted);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--sky-500);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.10);
+            background: #fff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 2px dashed rgba(14, 165, 233, 0.25);
+            cursor: pointer;
+            background: rgba(14, 165, 233, 0.03);
+            transition: border-color var(--t200), background var(--t200);
+        }
+
+        .file-upload-label:hover {
+            border-color: var(--sky-500);
+            background: rgba(14, 165, 233, 0.06);
+        }
+
+        .file-upload-label svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--sky-500);
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .file-upload-label span {
+            font-size: 0.85rem;
+            color: var(--slate-muted);
+        }
+
+        .file-upload-label span strong {
+            color: var(--sky-500);
+        }
+
+        #resume-file {
+            display: none;
+        }
+
+        .form-submit {
+            margin-top: 24px;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--sky-500), var(--teal-500));
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: box-shadow var(--t200), transform var(--t200);
+        }
+
+        .form-submit:hover {
+            box-shadow: 0 8px 28px rgba(14, 165, 233, 0.42);
+            transform: translateY(-2px);
+        }
+
+        .form-note {
+            font-size: 0.72rem;
+            color: var(--slate-muted);
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 1024px) {
+            .careers-layout {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .careers-info {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .careers-layout {
+                padding: 0 20px;
+            }
+
+            .careers-form-wrap {
+                padding: 32px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .perks-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="nav" id="main-nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo-wrap">
+                <span class="nav__logo-name">SOLASTA</span>
+                <span class="nav__logo-sub">Lifesciences Pvt. Ltd.</span>
+                <span class="nav__logo-tagline">Committed for healthier Life</span>
+            </a>
+            <div class="nav__links">
+                <a href="index.html" class="nav__link">Home</a>
+                <a href="about.html" class="nav__link">About Us</a>
+                <a href="products.html" class="nav__link">Products</a>
+                <a href="careers.html" class="nav__link active">Career</a>
+                <a href="contact.html" class="nav__link">Contact Us</a>
+            </div>
+            <a href="contact.html" class="nav__cta">Get in Touch</a>
+            <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu"
+                aria-expanded="false"><span></span><span></span><span></span></button>
+        </div>
+        <div class="nav__mobile" id="mobile-menu">
+            <a href="index.html" class="nav__link">Home</a>
+            <a href="about.html" class="nav__link">About Us</a>
+            <a href="products.html" class="nav__link">Products</a>
+            <a href="careers.html" class="nav__link active">Career</a>
+            <a href="contact.html" class="nav__link">Contact Us</a>
+            <a href="contact.html" class="nav__cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero" style="padding-top:120px;padding-bottom:60px;">
+        <div class="page-hero__eyebrow"><span class="section-eyebrow">Join the Team</span></div>
+        <h1 class="page-hero__title"
+            style="font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--navy);">
+            Careers at Solasta</h1>
+        <p class="page-hero__sub">We hire exceptionally talented individuals and ensure they are nurtured
+            professionally. High growth awaits.</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <section class="section">
+        <div class="careers-layout">
+            <!-- LEFT: Info -->
+            <div class="careers-info">
+                <span class="section-eyebrow">We Are Hiring</span>
+                <h2>Grow With Us</h2>
+                <p>We hire exceptionally talented individuals and ensure they are nurtured professionally. Our
+                    multi-dimensional work environment offers high growth opportunities through challenging roles with
+                    clear responsibilities and the opportunity to work and learn through a variety of assignments.</p>
+                <div class="perks-grid">
+                    <div class="perk-card">
+                        <div class="perk-card__icon">📈</div>
+                        <div class="perk-card__title">High Growth</div>
+                        <div class="perk-card__text">Clear career progression with challenging, impactful roles.</div>
+                    </div>
+                    <div class="perk-card">
+                        <div class="perk-card__icon">🤝</div>
+                        <div class="perk-card__title">Collaborative Culture</div>
+                        <div class="perk-card__text">A team of experienced professionals who support each other.</div>
+                    </div>
+                    <div class="perk-card">
+                        <div class="perk-card__icon">🌍</div>
+                        <div class="perk-card__title">Pan-India Reach</div>
+                        <div class="perk-card__text">Work across a multi-city marketing and distribution network.</div>
+                    </div>
+                    <div class="perk-card">
+                        <div class="perk-card__icon">🏆</div>
+                        <div class="perk-card__title">Excellence Driven</div>
+                        <div class="perk-card__text">WHO-GMP standards and 20+ years of accumulated expertise.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Form -->
+            <div class="careers-form-wrap">
+                <h3>Apply Now</h3>
+                <form id="careers-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="c-name">Full Name *</label>
+                            <input type="text" id="c-name" name="name" placeholder="Your full name" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="c-mobile">Mobile Number *</label>
+                            <input type="tel" id="c-mobile" name="mobile" placeholder="+91 XXXXX XXXXX" required />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="c-email">Email Address *</label>
+                            <input type="email" id="c-email" name="email" placeholder="you@company.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="c-qual">Qualification *</label>
+                            <input type="text" id="c-qual" name="qualification" placeholder="e.g. B.Pharma, M.B.B.S."
+                                required />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="c-exp">Work Experience</label>
+                            <select id="c-exp" name="experience">
+                                <option value="" disabled selected>Select experience level</option>
+                                <option>Fresher (0–1 Years)</option>
+                                <option>1–3 Years</option>
+                                <option>3–5 Years</option>
+                                <option>5–10 Years</option>
+                                <option>10+ Years</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label for="c-message">Message / Cover Note</label>
+                            <textarea id="c-message" name="message"
+                                placeholder="Tell us about yourself, your goals, and why you want to join Solasta…"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group full">
+                            <label>Resume / CV</label>
+                            <label class="file-upload-label" for="resume-file">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+                                </svg>
+                                <span id="file-label"><strong>Click to upload</strong> your resume (PDF or DOCX)</span>
+                            </label>
+                            <input type="file" id="resume-file" name="resume" accept=".pdf,.doc,.docx" />
+                        </div>
+                    </div>
+                    <button type="submit" class="form-submit" id="submit-btn">Submit Application →</button>
+                    <p class="form-note">We will review your application and get back to you within 5 business days.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__grid">
+            <div>
+                <div class="footer__brand-name">SOLASTA</div>
+                <div class="footer__brand-sub">Lifesciences Pvt. Ltd.</div>
+                <p class="footer__tagline">Committed for healthier Life</p>
+                <div class="footer__contact-item"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8">
+                        <path
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg><span class="footer__contact-text">info@solastalifesciences.com</span></div>
+                <div class="footer__contact-item"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8">
+                        <path
+                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg><span class="footer__contact-text">+91 9569375334</span></div>
+            </div>
+            <div>
+                <div class="footer__col-title">Company</div><a href="index.html" class="footer__col-link">Home</a><a
+                    href="about.html" class="footer__col-link">About Us</a><a href="careers.html"
+                    class="footer__col-link">Careers</a><a href="contact.html" class="footer__col-link">Contact</a>
+            </div>
+            <div>
+                <div class="footer__col-title">Products</div><a href="products.html#nephrology"
+                    class="footer__col-link">Nephrology</a><a href="products.html#cardiology"
+                    class="footer__col-link">Cardiology</a><a href="products.html#gastroenterology"
+                    class="footer__col-link">Gastroenterology</a>
+            </div>
+            <div>
+                <div class="footer__col-title">Compliance</div><a href="#" class="footer__col-link">WHO-GMP
+                    Certified</a><a href="#" class="footer__col-link">ISO 9001:2015</a><a href="#"
+                    class="footer__col-link">US FDA DMF Filed</a>
+            </div>
+        </div>
+        <div class="footer__divider">
+            <hr />
+        </div>
+        <div class="footer__bottom"><span class="footer__copy">&copy; 2025 Solasta Life Sciences Pvt. Ltd. All rights
+                reserved.</span></div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => { document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 20); });
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => { const isOpen = mobileMenu.classList.toggle('open'); hamburger.setAttribute('aria-expanded', isOpen); });
+
+        document.getElementById('resume-file').addEventListener('change', function () {
+            const label = document.getElementById('file-label');
+            label.innerHTML = this.files[0] ? `<strong>${this.files[0].name}</strong>` : '<strong>Click to upload</strong> your resume (PDF or DOCX)';
+        });
+
+        document.getElementById('careers-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.textContent = '✓ Application Submitted!';
+            btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            btn.disabled = true;
+        });
+    </script>
+</body>
+
+</html>

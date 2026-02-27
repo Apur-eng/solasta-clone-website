@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="India's leading pharmaceutical manufacturing partner — WHO-GMP certified, 500+ molecules, global distribution across 60+ countries." />
+    <title>Hero | AntiGravity Pharma</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+       TOKENS + RESET
+    ============================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --sky-pale: #e8f5fe;
+            --sky-100: #d4ecfc;
+            --sky-300: #7dd3fc;
+            --sky-500: #0ea5e9;
+            --sky-600: #0284c7;
+            --sky-700: #0369a1;
+            --teal-500: #14b8a6;
+            --navy: #0a1f35;
+            --navy-soft: #1a3a55;
+            --slate: #334155;
+            --slate-muted: #64748b;
+            --white: #ffffff;
+
+            /* glass tokens */
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-bdr: rgba(255, 255, 255, 0.75);
+            --glass-shd: 0 8px 40px rgba(14, 165, 233, 0.10), 0 1px 4px rgba(0, 0, 0, 0.04);
+
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-head: 'Outfit', system-ui, sans-serif;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            /*
+              Pure white lets mix-blend-mode:multiply on the DNA image
+              make its off-white background completely transparent.
+            */
+            background: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--navy);
+        }
+
+        /* ============================================================
+       HERO SHELL — fully transparent, blends into body bg
+    ============================================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* No pattern overlay — keeps the background seamless with the DNA frames */
+        .hero::before {
+            display: none;
+        }
+
+        /* ============================================================
+       TOP NAV PLACEHOLDER (for spacing context)
+    ============================================================ */
+        .hero__inner {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 72px 48px 64px;
+            gap: 0;
+        }
+
+        /* ============================================================
+       ① HEADLINE ROW  —  full-width, top of hero
+    ============================================================ */
+        .hero__headline-row {
+            text-align: center;
+            margin-bottom: 56px;
+            animation: fadeUp 0.7s var(--ease) 0.05s both;
+        }
+
+        /* Eyebrow */
+        .hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(255, 255, 255, 0.60);
+            border: 1px solid rgba(14, 165, 233, 0.22);
+            border-radius: 100px;
+            padding: 6px 16px 6px 9px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hero__eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--sky-500);
+            flex-shrink: 0;
+            animation: dotPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+            }
+
+            50% {
+                box-shadow: 0 0 0 7px rgba(14, 165, 233, 0.20), 0 0 16px rgba(14, 165, 233, 0.15);
+            }
+        }
+
+        .hero__eyebrow-text {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            color: var(--sky-600);
+        }
+
+        /* Main headline — single large statement */
+        .hero__h1 {
+            font-family: var(--font-head);
+            font-size: clamp(2.6rem, 5.5vw, 5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            color: var(--navy);
+            /* Max one or two lines — keep it short */
+        }
+
+        .hero__h1 em {
+            font-style: normal;
+            background: linear-gradient(130deg, var(--sky-500) 0%, var(--teal-500) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Subline — slim, centered, short trust sentence */
+        .hero__subline {
+            margin-top: 14px;
+            font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+            font-weight: 400;
+            color: var(--slate-muted);
+            letter-spacing: 0.01em;
+            line-height: 1.6;
+        }
+
+        .hero__subline strong {
+            color: var(--slate);
+            font-weight: 600;
+        }
+
+        /* ============================================================
+       ② BODY ROW  —  right-side content only (DNA is absolute bg)
+    ============================================================ */
+        .hero__body {
+            display: flex;
+            justify-content: flex-end;
+            /* push content to right half */
+            align-items: center;
+            flex: 1;
+            gap: 0;
+        }
+
+        /* ──────────────────────────────────
+       LEFT — DNA full-height absolute background
+    ────────────────────────────────── */
+        .hero__dna-col {
+            /* Absolutely covers the entire left half of the hero
+               behind all content. Removed from normal flow. */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 52%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+            /* Feather right edge — DNA fades out before the search card */
+            -webkit-mask-image: linear-gradient(to right,
+                    black 0%,
+                    black 55%,
+                    rgba(0, 0, 0, 0.5) 75%,
+                    transparent 94%);
+            mask-image: linear-gradient(to right,
+                    black 0%,
+                    black 55%,
+                    rgba(0, 0, 0, 0.5) 75%,
+                    transparent 94%);
+        }
+
+        .hero__dna-wrap {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: stretch;
+        }
+
+        /* Canvas fills left half edge-to-edge, top-to-bottom.
+           multiply + brightness dissolves near-white JPEG background. */
+        #dna-canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            background: transparent;
+            mix-blend-mode: multiply;
+            filter: brightness(1.1) contrast(1.02);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* RIGHT content column — occupies the right half of the hero */
+        .hero__content-col {
+            width: 50%;
+            padding-left: 32px;
+            position: relative;
+            z-index: 3;
+            /* above the DNA bg layer */
+            flex: 0 0 50%;
+        }
+
+        .hero__chip {
+            position: absolute;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-bdr);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 100px;
+            padding: 7px 14px 7px 9px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--slate);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+            white-space: nowrap;
+            z-index: 5;
+            letter-spacing: 0.01em;
+        }
+
+        .hero__chip-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .hero__chip--a {
+            top: 8%;
+            left: -2%;
+            animation: chipFloat 7s ease-in-out infinite alternate;
+        }
+
+        .hero__chip--b {
+            bottom: 22%;
+            right: -3%;
+            animation: chipFloat 9s ease-in-out infinite alternate-reverse;
+        }
+
+        .hero__chip--c {
+            bottom: 5%;
+            left: 12%;
+            animation: chipFloat 11s ease-in-out infinite alternate;
+        }
+
+        @keyframes chipFloat {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-9px);
+            }
+        }
+
+        /* ──────────────────────────────────
+       RIGHT — Search + trust + CTAs
+    ────────────────────────────────── */
+        .hero__content-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ─── SEARCH CARD — glass ─── */
+        .hero__search-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-bdr);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 22px 22px 18px;
+            box-shadow: var(--glass-shd);
+            animation: fadeUp 0.65s var(--ease) 0.15s both;
+            transition: box-shadow 0.3s, border-color 0.3s;
+        }
+
+        .hero__search-card:hover {
+            border-color: rgba(14, 165, 233, 0.30);
+            box-shadow: 0 12px 48px rgba(14, 165, 233, 0.13), 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero__search-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--slate-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero__search-label::before {
+            content: '';
+            width: 18px;
+            height: 1.5px;
+            background: var(--sky-500);
+            border-radius: 2px;
+            opacity: 0.7;
+        }
+
+        .hero__search-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .hero__search-wrap {
+            position: relative;
+            flex: 1;
+        }
+
+        .hero__search-ico {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            stroke: var(--slate-muted);
+            fill: none;
+            stroke-width: 2;
+            pointer-events: none;
+        }
+
+        .hero__search-input {
+            width: 100%;
+            height: 50px;
+            padding: 0 14px 0 43px;
+            background: rgba(255, 255, 255, 0.70);
+            border: 1.5px solid rgba(255, 255, 255, 0.90);
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--navy);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .hero__search-input::placeholder {
+            color: var(--slate-muted);
+        }
+
+        .hero__search-input:focus {
+            background: rgba(255, 255, 255, 0.90);
+            border-color: var(--sky-500);
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.13);
+        }
+
+        .hero__search-btn {
+            flex-shrink: 0;
+            height: 50px;
+            padding: 0 24px;
+            background: linear-gradient(135deg, var(--sky-500), var(--sky-700));
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.22s var(--ease);
+            box-shadow: 0 4px 18px rgba(14, 165, 233, 0.32);
+        }
+
+        .hero__search-btn:hover {
+            box-shadow: 0 8px 28px rgba(14, 165, 233, 0.44);
+            transform: translateY(-1px);
+            background: linear-gradient(135deg, #36b8f5, var(--sky-600));
+        }
+
+        .hero__search-btn:active {
+            transform: none;
+        }
+
+        .hero__search-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.5;
+        }
+
+        /* Popular tags */
+        .hero__search-tags {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 11px;
+        }
+
+        .hero__tag-label {
+            font-size: 10.5px;
+            color: var(--slate-muted);
+            font-weight: 500;
+        }
+
+        .hero__tag {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--sky-600);
+            background: rgba(14, 165, 233, 0.07);
+            border: 1px solid rgba(14, 165, 233, 0.18);
+            border-radius: 100px;
+            padding: 3px 11px;
+            cursor: pointer;
+            transition: background 0.18s, border-color 0.18s;
+        }
+
+        .hero__tag:hover {
+            background: rgba(14, 165, 233, 0.14);
+            border-color: rgba(14, 165, 233, 0.30);
+        }
+
+        /* ─── Description blurb ─── */
+        .hero__desc {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--slate);
+            animation: fadeUp 0.65s var(--ease) 0.25s both;
+        }
+
+        .hero__desc strong {
+            color: var(--navy-soft);
+            font-weight: 600;
+        }
+
+        /* ─── Trust pills ─── */
+        .hero__trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            animation: fadeUp 0.65s var(--ease) 0.32s both;
+        }
+
+        .hero__trust-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.80);
+            border-radius: 100px;
+            padding: 6px 14px;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--slate);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .hero__trust-pill:hover {
+            border-color: rgba(14, 165, 233, 0.35);
+            color: var(--sky-700);
+            background: rgba(255, 255, 255, 0.80);
+        }
+
+        .hero__trust-pill svg {
+            width: 12px;
+            height: 12px;
+            stroke: var(--sky-500);
+            fill: none;
+            stroke-width: 2.5;
+        }
+
+        /* ─── CTA row ─── */
+        .hero__actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            animation: fadeUp 0.65s var(--ease) 0.40s both;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 50px;
+            padding: 0 28px;
+            background: linear-gradient(135deg, var(--sky-500), var(--sky-700));
+            border: none;
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.22s var(--ease);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.30);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 32px rgba(14, 165, 233, 0.42);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #36b8f5, var(--sky-600));
+        }
+
+        .btn-primary svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 50px;
+            padding: 0 22px;
+            background: rgba(255, 255, 255, 0.50);
+            border: 1.5px solid rgba(255, 255, 255, 0.80);
+            border-radius: 12px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--slate);
+            text-decoration: none;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.22s var(--ease);
+        }
+
+        .btn-ghost:hover {
+            border-color: rgba(14, 165, 233, 0.40);
+            color: var(--sky-700);
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .btn-ghost svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+        @media (max-width: 1024px) {
+            .hero__inner {
+                padding: 64px 28px 48px;
+            }
+
+            .hero__body {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .hero__headline-row {
+                margin-bottom: 36px;
+            }
+
+            .hero__content-col {
+                align-items: stretch;
+            }
+
+            .hero__h1 {
+                font-size: clamp(2.2rem, 7vw, 3.5rem);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero__inner {
+                padding: 56px 16px 40px;
+            }
+
+            .hero__search-row {
+                flex-direction: column;
+            }
+
+            .hero__search-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-primary,
+            .btn-ghost {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero__chip {
+                font-size: 10.5px;
+                padding: 5px 11px 5px 8px;
+            }
+
+            .hero__chip--b {
+                right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================================================================
+     HERO SECTION
+================================================================ -->
+    <section class="hero" id="home" aria-label="Homepage hero">
+
+        <!-- ══ DNA — full-height absolute background on left half ══ -->
+        <div class="hero__dna-col" aria-hidden="true">
+            <!-- Floating glass chips -->
+            <div class="hero__chip hero__chip--a" style="pointer-events:auto;z-index:4;">
+                <span class="hero__chip-dot" style="background:var(--sky-500)"></span>
+                WHO-GMP Certified
+            </div>
+            <div class="hero__chip hero__chip--b" style="pointer-events:auto;z-index:4;">
+                <span class="hero__chip-dot" style="background:var(--teal-500)"></span>
+                500+ Active Molecules
+            </div>
+            <div class="hero__chip hero__chip--c" style="pointer-events:auto;z-index:4;">
+                <span class="hero__chip-dot" style="background:var(--sky-700)"></span>
+                60+ Countries
+            </div>
+            <div class="hero__dna-wrap">
+                <canvas id="dna-canvas" role="img"
+                    aria-label="3D animation of a pharmaceutical DNA double helix with floating capsules"></canvas>
+            </div>
+        </div><!-- /hero__dna-col -->
+
+        <div class="hero__inner">
+
+            <!-- ══════════════════════════════════════════════
+         ① TOP — HEADLINE (full width, centered)
+    ══════════════════════════════════════════════ -->
+            <div class="hero__headline-row">
+
+                <div class="hero__eyebrow">
+                    <div class="hero__eyebrow-dot" aria-hidden="true"></div>
+                    <span class="hero__eyebrow-text">WHO-GMP Certified &bull; 25+ Years of Pharmaceutical
+                        Excellence</span>
+                </div>
+
+                <h1 class="hero__h1">
+                    India's <em>Premier</em> Pharmaceutical Partner
+                </h1>
+
+                <p class="hero__subline">
+                    <strong>GMP-certified manufacturing</strong> · <strong>500+ molecules</strong> · Distribution across
+                    <strong>60+ countries</strong>
+                </p>
+
+            </div>
+
+            <!-- ══════════════════════════════════════════════
+         ② BODY — DNA (left) | Search + content (right)
+    ══════════════════════════════════════════════ -->
+            <div class="hero__body">
+
+                <!-- RIGHT — Content stacked -->
+                <div class="hero__content-col">
+
+                    <!-- Search card (TOP of right column, parallel to DNA) -->
+                    <div class="hero__search-card" role="search" aria-label="Product and molecule search">
+                        <div class="hero__search-label" aria-hidden="true">Quick Product Search</div>
+                        <div class="hero__search-row">
+                            <div class="hero__search-wrap">
+                                <svg class="hero__search-ico" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <line x1="16.5" y1="16.5" x2="22" y2="22" />
+                                </svg>
+                                <input id="hero-search" class="hero__search-input" type="search"
+                                    placeholder="Search Products, Molecules, or Services"
+                                    aria-label="Search products, molecules, or services" autocomplete="off" />
+                            </div>
+                            <button class="hero__search-btn" type="button" onclick="handleSearch()" aria-label="Search">
+                                Search
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="hero__search-tags" aria-label="Popular searches">
+                            <span class="hero__tag-label">Popular:</span>
+                            <button class="hero__tag" onclick="fillSearch('Metformin HCl')" type="button">Metformin
+                                HCl</button>
+                            <button class="hero__tag" onclick="fillSearch('Atorvastatin')"
+                                type="button">Atorvastatin</button>
+                            <button class="hero__tag" onclick="fillSearch('Amoxicillin')"
+                                type="button">Amoxicillin</button>
+                            <button class="hero__tag" onclick="fillSearch('API Manufacturing')" type="button">API
+                                Manufacturing</button>
+                        </div>
+                    </div><!-- /search-card -->
+
+                    <!-- Short description -->
+                    <p class="hero__desc">
+                        From <strong>WHO-GMP certified API synthesis</strong> to end-to-end formulation and
+                        <strong>global distribution</strong> — we deliver pharmaceutical excellence built on compliance,
+                        precision, and proven quality assurance.
+                    </p>
+
+                    <!-- Trust pills -->
+                    <div class="hero__trust" role="list" aria-label="Quality certifications">
+                        <span class="hero__trust-pill" role="listitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            WHO-GMP Certified
+                        </span>
+                        <span class="hero__trust-pill" role="listitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            US FDA DMF Filed
+                        </span>
+                        <span class="hero__trust-pill" role="listitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            EU-GMP Compliant
+                        </span>
+                        <span class="hero__trust-pill" role="listitem">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            ISO 9001:2015
+                        </span>
+                    </div>
+
+                    <!-- CTAs -->
+                    <div class="hero__actions">
+                        <a href="#products" class="btn-primary">
+                            Explore Products
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn-ghost">
+                            Request a Quote
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                    </div>
+
+                </div><!-- /content-col -->
+            </div><!-- /hero__body -->
+
+        </div><!-- /hero__inner -->
+    </section>
+
+    <script>
+        /* ──────────────────────────────────────────────
+           CANVAS FRAME PLAYER
+           192 JPG frames at 24fps (0.041s each).
+           Frames are in the same directory: ./
+           mix-blend-mode:multiply on the canvas removes
+           the near-white background seamlessly.
+        ────────────────────────────────────────────── */
+        (function () {
+            const DIR = './frames/';
+            const TOTAL = 192;
+            const MS = 41;   /* 0.041s per frame ≈ 24fps */
+
+            const canvas = document.getElementById('dna-canvas');
+            const ctx = canvas.getContext('2d');
+
+            /* Pre-build all Image objects */
+            const imgs = [];
+            for (let i = 0; i < TOTAL; i++) {
+                const img = new Image();
+                img.src = DIR + 'frame_' + String(i).padStart(3, '0') + '_delay-0.041s.jpg';
+                imgs.push(img);
+            }
+
+            let cur = 0, running = false;
+
+            /* Size canvas to match its CSS layout size (sharp on HiDPI) */
+            function syncSize() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                if (canvas.width !== Math.round(rect.width * dpr) ||
+                    canvas.height !== Math.round(rect.height * dpr)) {
+                    canvas.width = Math.round(rect.width * dpr);
+                    canvas.height = Math.round(rect.height * dpr);
+                }
+            }
+
+            /* Draw one frame, cover-fitting portrait content into canvas */
+            function paint(img) {
+                if (!img || !img.complete || !img.naturalWidth) return;
+                syncSize();
+                const W = canvas.width, H = canvas.height;
+                const ir = img.naturalWidth / img.naturalHeight;  /* ~0.77 portrait */
+                const cr = W / H;
+                let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+                /* COVER: always fill the canvas, crop excess */
+                if (ir > cr) {
+                    /* image wider than canvas — crop sides */
+                    sw = img.naturalHeight * cr;
+                    sx = (img.naturalWidth - sw) / 2;
+                } else {
+                    /* image taller than canvas — crop top/bottom (show centre) */
+                    sh = img.naturalWidth / cr;
+                    sy = (img.naturalHeight - sh) / 2;
+                }
+                ctx.clearRect(0, 0, W, H);
+                ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+            }
+
+            function tick() {
+                paint(imgs[cur]);
+                cur = (cur + 1) % TOTAL;
+            }
+
+            function start() {
+                if (running) return;
+                running = true;
+                syncSize();
+                paint(imgs[0]);
+                setInterval(tick, MS);
+            }
+
+            /* Start as soon as frame 0 is ready */
+            if (imgs[0].complete) start();
+            else imgs[0].onload = start;
+
+            /* Silence errors on missing frames */
+            imgs.forEach(f => { f.onerror = () => { }; });
+
+            /* Re-sync on resize */
+            window.addEventListener('resize', () => { syncSize(); paint(imgs[cur]); });
+        })();
+
+        /* ── Search helpers ── */
+        function fillSearch(t) {
+            const el = document.getElementById('hero-search');
+            if (el) { el.value = t; el.focus(); }
+        }
+        function handleSearch() {
+            const v = document.getElementById('hero-search')?.value?.trim();
+            if (v) console.log('Searching:', v);
+        }
+        document.getElementById('hero-search')?.addEventListener('keydown', e => {
+            if (e.key === 'Enter') handleSearch();
+        });
+    </script>
+</body>
+
+</html>

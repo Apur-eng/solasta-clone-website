@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us — Solasta Life Sciences</title>
+    <meta name="description"
+        content="Learn about Solasta Life Sciences Pvt. Ltd. — our vision, mission, core values, and two decades of pharmaceutical excellence." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="global.css" />
+    <style>
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ABOUT PAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+        .about-intro {
+            background: var(--white);
+        }
+
+        .about-intro__inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-intro__img {
+            border-radius: 24px;
+            overflow: hidden;
+            height: 500px;
+            box-shadow: 0 24px 64px rgba(12, 27, 48, 0.14);
+        }
+
+        .about-intro__img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .about-intro__content h2 {
+            margin-bottom: 20px;
+        }
+
+        .about-intro__content p {
+            font-size: 0.94rem;
+            line-height: 1.85;
+            color: var(--slate);
+            margin-bottom: 16px;
+        }
+
+        /* ── Vision + Mission ── */
+        .vision-mission {
+            background: var(--off-white);
+        }
+
+        .vision-mission__inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .vm-card {
+            background: var(--white);
+            border-radius: 22px;
+            padding: 44px;
+            border: 1px solid rgba(14, 165, 233, 0.10);
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vm-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--sky-500), var(--teal-500));
+        }
+
+        .vm-card__icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vm-card--vision .vm-card__icon {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(20, 184, 166, 0.12));
+        }
+
+        .vm-card--mission .vm-card__icon {
+            background: linear-gradient(135deg, rgba(3, 105, 161, 0.12), rgba(14, 165, 233, 0.12));
+        }
+
+        .vm-card__icon svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--sky-500);
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .vm-card__label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--sky-500);
+            margin-bottom: 12px;
+        }
+
+        .vm-card h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .vm-card p {
+            font-size: 0.92rem;
+            color: var(--slate);
+            line-height: 1.75;
+        }
+
+        /* ── Core Values ── */
+        .values {
+            background: var(--white);
+        }
+
+        .values__inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .values__inner h2 {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .values__sub {
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--slate-muted);
+            margin-bottom: 56px;
+        }
+
+        .values__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .value-card {
+            padding: 32px 24px;
+            border-radius: 18px;
+            text-align: center;
+            background: var(--off-white);
+            border: 1px solid rgba(14, 165, 233, 0.08);
+            transition: transform var(--t200), box-shadow var(--t200), border-color var(--t200);
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: rgba(14, 165, 233, 0.22);
+        }
+
+        .value-card__num {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--sky-500), var(--teal-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+
+        .value-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* ── Team stat ── */
+        .about-stats {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+            padding: 72px 0;
+        }
+
+        .about-stats__inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .about-stat__num {
+            font-family: var(--font-head);
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            font-weight: 900;
+            background: linear-gradient(130deg, var(--sky-500), var(--teal-500));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .about-stat__label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.60);
+        }
+
+        @media (max-width: 1024px) {
+
+            .about-intro__inner,
+            .vision-mission__inner {
+                grid-template-columns: 1fr;
+            }
+
+            .about-intro__img {
+                height: 320px;
+            }
+
+            .values__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-stats__inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .about-intro__inner,
+            .vision-mission__inner {
+                padding: 0 20px;
+            }
+
+            .values__inner {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="nav" id="main-nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo-wrap">
+                <span class="nav__logo-name">SOLASTA</span>
+                <span class="nav__logo-sub">Lifesciences Pvt. Ltd.</span>
+                <span class="nav__logo-tagline">Committed for healthier Life</span>
+            </a>
+            <div class="nav__links">
+                <a href="index.html" class="nav__link">Home</a>
+                <a href="about.html" class="nav__link active">About Us</a>
+                <a href="products.html" class="nav__link">Products</a>
+                <a href="careers.html" class="nav__link">Career</a>
+                <a href="contact.html" class="nav__link">Contact Us</a>
+            </div>
+            <a href="contact.html" class="nav__cta">Get in Touch</a>
+            <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="nav__mobile" id="mobile-menu">
+            <a href="index.html" class="nav__link">Home</a>
+            <a href="about.html" class="nav__link active">About Us</a>
+            <a href="products.html" class="nav__link">Products</a>
+            <a href="careers.html" class="nav__link">Career</a>
+            <a href="contact.html" class="nav__link">Contact Us</a>
+            <a href="contact.html" class="nav__cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero" style="padding-top:120px;padding-bottom:60px;">
+        <div class="page-hero__eyebrow"><span class="section-eyebrow">Our Story</span></div>
+        <h1 class="page-hero__title"
+            style="font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--navy);">About
+            Us</h1>
+        <p class="page-hero__sub">Two decades of pharmaceutical expertise, committed to healthier lives across India and
+            beyond.</p>
+    </div>
+
+    <!-- INTRO -->
+    <section class="about-intro section">
+        <div class="about-intro__inner">
+            <div class="about-intro__img">
+                <img src="medicine screenshots/background1.png"
+                    alt="Pharmaceutical scientists in a WHO-GMP certified laboratory" loading="lazy" />
+            </div>
+            <div class="about-intro__content">
+                <span class="section-eyebrow">Who We Are</span>
+                <h2>Integrated Pharmaceutical Excellence</h2>
+                <p>Solasta Life Sciences Pvt. Ltd is a super specialty pharmaceuticals company with an integrated
+                    approach to patient care &amp; human welfare. We emerged as a leader in selected areas like
+                    Nephrology, Urology, Cardiology, Gastroenterology and Critical Care.</p>
+                <p>We are committed to challenging the unmet medical and societal needs through a comprehensive
+                    pharmaceutical value chain in Pan India. We focus on customer satisfaction in terms of quality &amp;
+                    services by innovative drug delivery system.</p>
+                <p>We are a team of strong and experienced professionals who have been associated with the super
+                    specialty business for about 2 decades. Our products are manufactured at ultra-modern WHO GMP
+                    certified facilities which are at par with international standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="about-stats">
+        <div class="about-stats__inner">
+            <div>
+                <div class="about-stat__num">20+</div>
+                <div class="about-stat__label">Years of Experience</div>
+            </div>
+            <div>
+                <div class="about-stat__num">5</div>
+                <div class="about-stat__label">Therapeutic Specialties</div>
+            </div>
+            <div>
+                <div class="about-stat__num">WHO</div>
+                <div class="about-stat__label">GMP Certified</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISION & MISSION -->
+    <section class="vision-mission section">
+        <div style="max-width:var(--max-w);margin:0 auto;padding:0 40px;text-align:center;margin-bottom:52px;">
+            <span class="section-eyebrow" style="display:inline-flex;">Our Foundation</span>
+            <h2 style="margin-top:0;">Vision &amp; Mission</h2>
+        </div>
+        <div class="vision-mission__inner">
+            <div class="vm-card vm-card--vision">
+                <div class="vm-card__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </div>
+                <div class="vm-card__label">Vision</div>
+                <h3>To Become Globally Honored</h3>
+                <p>To become one of the most honored and admired global healthcare company with best treatment options
+                    to medical fraternity.</p>
+            </div>
+            <div class="vm-card vm-card--mission">
+                <div class="vm-card__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <div class="vm-card__label">Mission</div>
+                <h3>Quality Through Innovation</h3>
+                <p>Focus on customer satisfaction in terms of quality and services by innovative drug delivery system,
+                    bringing affordable solutions to every patient.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="values section">
+        <div class="values__inner">
+            <span class="section-eyebrow" style="display:flex;width:fit-content;margin:0 auto 18px;">What Guides
+                Us</span>
+            <h2>Core Values</h2>
+            <p class="values__sub">The principles that define every decision we make, every product we manufacture.</p>
+            <div class="values__grid">
+                <div class="value-card">
+                    <div class="value-card__num">01</div>
+                    <h3>Integrity</h3>
+                </div>
+                <div class="value-card">
+                    <div class="value-card__num">02</div>
+                    <h3>Unity</h3>
+                </div>
+                <div class="value-card">
+                    <div class="value-card__num">03</div>
+                    <h3>Safety</h3>
+                </div>
+                <div class="value-card">
+                    <div class="value-card__num">04</div>
+                    <h3>Quality</h3>
+                </div>
+                <div class="value-card">
+                    <div class="value-card__num">05</div>
+                    <h3>Affordability</h3>
+                </div>
+                <div class="value-card">
+                    <div class="value-card__num">06</div>
+                    <h3>Transparency</h3>
+                </div>
+                <div class="value-card">
+                    <div class="value-card__num">07</div>
+                    <h3>Responsibility</h3>
+                </div>
+                <div class="value-card">
+                    <div class="value-card__num">+</div>
+                    <h3>And More…</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding:72px 0;">
+        <div style="max-width:1240px;margin:0 auto;padding:0 40px;">
+            <div class="cta-panel__inner"
+                style="background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 60%,#f0fdf4 100%);border-radius:28px;padding:72px 80px;display:flex;align-items:center;justify-content:space-between;gap:48px;border:1px solid rgba(14,165,233,0.14);box-shadow:0 8px 40px rgba(14,165,233,0.10);">
+                <div>
+                    <h2>Ready to work with Solasta?</h2>
+                    <p style="font-size:0.95rem;color:var(--slate-muted);max-width:480px;margin-top:12px;">Explore our
+                        pharmaceutical portfolio or reach out to learn about partnership and distribution opportunities.
+                    </p>
+                </div>
+                <div style="display:flex;gap:16px;flex-shrink:0;flex-wrap:wrap;">
+                    <a href="products.html" class="btn-primary">View Products</a>
+                    <a href="contact.html" class="btn-outline">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__grid">
+            <div>
+                <div class="footer__brand-name">SOLASTA</div>
+                <div class="footer__brand-sub">Lifesciences Pvt. Ltd.</div>
+                <p class="footer__tagline">Committed for healthier Life</p>
+                <div class="footer__contact-item"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8">
+                        <path
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg><span class="footer__contact-text">info@solastalifesciences.com</span></div>
+                <div class="footer__contact-item"><svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8">
+                        <path
+                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg><span class="footer__contact-text">+91 9569375334</span></div>
+            </div>
+            <div>
+                <div class="footer__col-title">Company</div><a href="index.html" class="footer__col-link">Home</a><a
+                    href="about.html" class="footer__col-link">About Us</a><a href="careers.html"
+                    class="footer__col-link">Careers</a><a href="contact.html" class="footer__col-link">Contact</a>
+            </div>
+            <div>
+                <div class="footer__col-title">Products</div><a href="products.html#nephrology"
+                    class="footer__col-link">Nephrology</a><a href="products.html#cardiology"
+                    class="footer__col-link">Cardiology</a><a href="products.html#gastroenterology"
+                    class="footer__col-link">Gastroenterology</a><a href="products.html#critical-care"
+                    class="footer__col-link">Critical Care</a>
+            </div>
+            <div>
+                <div class="footer__col-title">Compliance</div><a href="#" class="footer__col-link">WHO-GMP
+                    Certified</a><a href="#" class="footer__col-link">ISO 9001:2015</a><a href="#"
+                    class="footer__col-link">US FDA DMF Filed</a>
+            </div>
+        </div>
+        <div class="footer__divider">
+            <hr />
+        </div>
+        <div class="footer__bottom"><span class="footer__copy">&copy; 2025 Solasta Life Sciences Pvt. Ltd. All rights
+                reserved.</span></div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => { document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 20); });
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => { const isOpen = mobileMenu.classList.toggle('open'); hamburger.setAttribute('aria-expanded', isOpen); });
+    </script>
+</body>
+
+</html>

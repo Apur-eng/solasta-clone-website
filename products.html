@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products — Solasta Life Sciences</title>
+    <meta name="description"
+        content="Explore Solasta Life Sciences' complete pharmaceutical product catalog across Nephrology, Cardiology, Gastroenterology, Critical Care, and Supplements." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="global.css" />
+    <style>
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   PRODUCTS PAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+        /* ── Filter Tabs ── */
+        .filter-bar {
+            position: sticky;
+            top: 70px;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(14, 165, 233, 0.10);
+            padding: 0;
+        }
+
+        .filter-bar__inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            height: 60px;
+        }
+
+        .filter-bar__inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            flex-shrink: 0;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--slate-muted);
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1.5px solid transparent;
+            background: var(--off-white);
+            transition: all var(--t200);
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            color: var(--sky-500);
+            border-color: rgba(14, 165, 233, 0.22);
+            background: rgba(14, 165, 233, 0.06);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--sky-500), var(--teal-500));
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+        }
+
+        /* ── Product Grid ── */
+        .products-section {
+            padding: 60px 0 96px;
+        }
+
+        .products-section__inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .category-block {
+            margin-bottom: 72px;
+        }
+
+        .category-block__header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 36px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid rgba(14, 165, 233, 0.12);
+        }
+
+        .category-block__icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(20, 184, 166, 0.12));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-block__icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--sky-500);
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        .category-block__title {
+            font-family: var(--font-head);
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .category-block__count {
+            margin-left: auto;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--sky-500);
+            background: rgba(14, 165, 233, 0.08);
+            border: 1px solid rgba(14, 165, 233, 0.18);
+            border-radius: 100px;
+            padding: 4px 12px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* ── Product Card ── */
+        .prod-card {
+            background: var(--white);
+            border: 1px solid rgba(14, 165, 233, 0.08);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform var(--t200), box-shadow var(--t200), border-color var(--t200);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prod-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: rgba(14, 165, 233, 0.24);
+        }
+
+        .prod-card__img-wrap {
+            height: 180px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .prod-card__img-wrap img {
+            max-height: 140px;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform var(--t350);
+        }
+
+        .prod-card:hover .prod-card__img-wrap img {
+            transform: scale(1.06);
+        }
+
+        .prod-card__overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(12, 27, 48, 0.62), rgba(14, 165, 233, 0.55));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--t350);
+        }
+
+        .prod-card:hover .prod-card__overlay {
+            opacity: 1;
+        }
+
+        .prod-card__overlay-label {
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            border-radius: 100px;
+            padding: 8px 20px;
+        }
+
+        .prod-card__overlay-label svg {
+            width: 14px;
+            height: 14px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .prod-card__body {
+            padding: 20px 22px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prod-card__name {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .prod-card__comp {
+            font-size: 0.75rem;
+            color: var(--slate-muted);
+            margin-bottom: 10px;
+            line-height: 1.55;
+        }
+
+        .prod-card__indication {
+            font-size: 0.80rem;
+            color: var(--slate);
+            line-height: 1.6;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .prod-card__pack {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(14, 165, 233, 0.08);
+            font-size: 0.72rem;
+            color: var(--slate-muted);
+            font-weight: 500;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-bar__inner {
+                padding: 0 20px;
+            }
+
+            .products-section__inner {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══════════════════════ NAVIGATION ══════════════════════ -->
+    <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo-wrap" aria-label="Solasta Life Sciences Home">
+                <span class="nav__logo-name">SOLASTA</span>
+                <span class="nav__logo-sub">Lifesciences Pvt. Ltd.</span>
+                <span class="nav__logo-tagline">Committed for healthier Life</span>
+            </a>
+            <div class="nav__links" role="menubar">
+                <a href="index.html" class="nav__link" role="menuitem">Home</a>
+                <a href="about.html" class="nav__link" role="menuitem">About Us</a>
+                <a href="products.html" class="nav__link active" role="menuitem">Products</a>
+                <a href="careers.html" class="nav__link" role="menuitem">Career</a>
+                <a href="contact.html" class="nav__link" role="menuitem">Contact Us</a>
+            </div>
+            <a href="contact.html" class="nav__cta">Get in Touch</a>
+            <button class="nav__hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <div class="nav__mobile" id="mobile-menu">
+            <a href="index.html" class="nav__link">Home</a>
+            <a href="about.html" class="nav__link">About Us</a>
+            <a href="products.html" class="nav__link active">Products</a>
+            <a href="careers.html" class="nav__link">Career</a>
+            <a href="contact.html" class="nav__link">Contact Us</a>
+            <a href="contact.html" class="nav__cta">Get in Touch</a>
+        </div>
+    </nav>
+
+    <!-- ══════════════════════ PAGE HERO ══════════════════════ -->
+    <div class="page-hero" style="padding-top:120px;padding-bottom:60px;">
+        <div class="page-hero__eyebrow"><span class="section-eyebrow">Our Portfolio</span></div>
+        <h1 class="page-hero__title"
+            style="font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--navy);">Our
+            Products</h1>
+        <p class="page-hero__sub">Specialized pharmaceutical formulations across five therapeutic categories,
+            manufactured to WHO-GMP standards.</p>
+    </div>
+
+    <!-- ══════════════════════ FILTER BAR ══════════════════════ -->
+    <div class="filter-bar" role="tablist" aria-label="Filter products by therapeutic category">
+        <div class="filter-bar__inner">
+            <button class="filter-btn active" data-cat="all" role="tab" aria-selected="true">All Products</button>
+            <button class="filter-btn" data-cat="nephrology" role="tab" aria-selected="false">Nephrology</button>
+            <button class="filter-btn" data-cat="cardiology" role="tab" aria-selected="false">Cardiology</button>
+            <button class="filter-btn" data-cat="gastroenterology" role="tab"
+                aria-selected="false">Gastroenterology</button>
+            <button class="filter-btn" data-cat="critical-care" role="tab" aria-selected="false">Critical Care</button>
+            <button class="filter-btn" data-cat="supplements" role="tab" aria-selected="false">Supplements</button>
+        </div>
+    </div>
+
+    <!-- ══════════════════════ PRODUCT GRID ══════════════════════ -->
+    <section class="products-section" aria-label="Product catalog">
+        <div class="products-section__inner">
+
+            <!-- NEPHROLOGY -->
+            <div class="category-block" id="nephrology" data-category="nephrology">
+                <div class="category-block__header">
+                    <div class="category-block__icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <ellipse cx="12" cy="12" rx="4" ry="7" />
+                            <path d="M12 5C9 3 6 5 6 5M12 19c0 0-3 2-6 0M12 5c0 0 3-2 6 0M12 19c0 0 3 2 6 0" />
+                        </svg>
+                    </div>
+                    <span class="category-block__title">Nephrology</span>
+                    <span class="category-block__count">11 Products</span>
+                </div>
+                <div class="products-grid">
+                    <!-- products injected by JS from data -->
+                </div>
+            </div>
+
+            <!-- CARDIOLOGY -->
+            <div class="category-block" id="cardiology" data-category="cardiology">
+                <div class="category-block__header">
+                    <div class="category-block__icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                    </div>
+                    <span class="category-block__title">Cardiology</span>
+                    <span class="category-block__count">2 Products</span>
+                </div>
+                <div class="products-grid"></div>
+            </div>
+
+            <!-- GASTROENTEROLOGY -->
+            <div class="category-block" id="gastroenterology" data-category="gastroenterology">
+                <div class="category-block__header">
+                    <div class="category-block__icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M9 9h6M9 12h6M9 15h4" />
+                        </svg>
+                    </div>
+                    <span class="category-block__title">Gastroenterology</span>
+                    <span class="category-block__count">1 Product</span>
+                </div>
+                <div class="products-grid"></div>
+            </div>
+
+            <!-- CRITICAL CARE -->
+            <div class="category-block" id="critical-care" data-category="critical-care">
+                <div class="category-block__header">
+                    <div class="category-block__icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg>
+                    </div>
+                    <span class="category-block__title">Critical Care</span>
+                    <span class="category-block__count">2 Products</span>
+                </div>
+                <div class="products-grid"></div>
+            </div>
+
+            <!-- SUPPLEMENTS -->
+            <div class="category-block" id="supplements" data-category="supplements">
+                <div class="category-block__header">
+                    <div class="category-block__icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="category-block__title">Supplements &amp; Hematology</span>
+                    <span class="category-block__count">3 Products</span>
+                </div>
+                <div class="products-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════ MODAL ══════════════════════ -->
+    <div class="prod-modal-overlay" id="prod-modal-overlay" role="dialog" aria-modal="true"
+        aria-label="Product details">
+        <div class="prod-modal" id="prod-modal">
+            <button class="prod-modal__close" id="modal-close" aria-label="Close">&times;</button>
+            <div class="prod-modal__img-wrap">
+                <img id="modal-img" src="" alt="" />
+            </div>
+            <div class="prod-modal__category" id="modal-cat"></div>
+            <div class="prod-modal__name" id="modal-name"></div>
+            <div class="prod-modal__row">
+                <div class="prod-modal__field">
+                    <div class="prod-modal__field-label">Composition</div>
+                    <div class="prod-modal__field-val" id="modal-comp"></div>
+                </div>
+                <div class="prod-modal__field" id="modal-pack-wrap">
+                    <div class="prod-modal__field-label">Pack Size</div>
+                    <div class="prod-modal__field-val" id="modal-pack"></div>
+                </div>
+                <div class="prod-modal__field">
+                    <div class="prod-modal__field-label">Indication</div>
+                    <div class="prod-modal__field-val" id="modal-ind"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════ FOOTER ══════════════════════ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer__grid">
+            <div>
+                <div class="footer__brand-name">SOLASTA</div>
+                <div class="footer__brand-sub">Lifesciences Pvt. Ltd.</div>
+                <p class="footer__tagline">Committed for healthier Life</p>
+                <div class="footer__contact-item">
+                    <svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span class="footer__contact-text">3013/2A, 1st Floor, Ranjit Nagar,<br>New Delhi – 110008</span>
+                </div>
+                <div class="footer__contact-item">
+                    <svg class="footer__contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8">
+                        <path
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <span class="footer__contact-text">info@solastalifesciences.com</span>
+                </div>
+            </div>
+            <div>
+                <div class="footer__col-title">Company</div>
+                <a href="index.html" class="footer__col-link">Home</a>
+                <a href="about.html" class="footer__col-link">About Us</a>
+                <a href="careers.html" class="footer__col-link">Careers</a>
+                <a href="contact.html" class="footer__col-link">Contact</a>
+            </div>
+            <div>
+                <div class="footer__col-title">Categories</div>
+                <a href="#nephrology" class="footer__col-link">Nephrology</a>
+                <a href="#cardiology" class="footer__col-link">Cardiology</a>
+                <a href="#gastroenterology" class="footer__col-link">Gastroenterology</a>
+                <a href="#critical-care" class="footer__col-link">Critical Care</a>
+                <a href="#supplements" class="footer__col-link">Supplements</a>
+            </div>
+            <div>
+                <div class="footer__col-title">Compliance</div>
+                <a href="#" class="footer__col-link">WHO-GMP Certified</a>
+                <a href="#" class="footer__col-link">ISO 9001:2015</a>
+                <a href="#" class="footer__col-link">US FDA DMF Filed</a>
+            </div>
+        </div>
+        <div class="footer__divider">
+            <hr />
+        </div>
+        <div class="footer__bottom">
+            <span class="footer__copy">&copy; 2025 Solasta Life Sciences Pvt. Ltd. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           PRODUCT DATA
+        ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        const PRODUCTS = {
+            nephrology: [
+                { name: 'Torasta-10', img: 'medicine screenshots/TORASTA-10.png', composition: 'Torsemide 10 mg', packSize: '10 × 10 Tablets', indication: 'Treatment of edema, hypertension, renal & hepatic disease.' },
+                { name: 'Torasta-20', img: 'medicine screenshots/TORASTA-20.png', composition: 'Torsemide 20 mg', packSize: '10 × 10 Tablets', indication: 'Treatment of edema, hypertension, renal & hepatic disease.' },
+                { name: 'Torasta-40', img: 'medicine screenshots/TORASTA-40.png', composition: 'Torsemide 40 mg', packSize: '10 × 10 Tablets', indication: 'Treatment of edema, hypertension, renal & hepatic disease.' },
+                { name: 'Torasta-100', img: 'medicine screenshots/TORASTA-100.png', composition: 'Torsemide 100 mg', packSize: '10 × 10 Tablets', indication: 'Treatment of edema, hypertension, renal & hepatic disease.' },
+                { name: 'Sevasta-400', img: 'medicine screenshots/SEVASTA-400.png', composition: 'Sevelamer Carbonate 400 mg', packSize: '10 × 10 Tablets', indication: 'Non-absorbed phosphate binder; lowers high blood phosphate levels, reduces risk of heart disease & stroke, maintains bone health.' },
+                { name: 'Sevasta-800', img: 'medicine screenshots/SEVASTA-800.png', composition: 'Sevelamer Carbonate 800 mg', packSize: '10 × 10 Tablets', indication: 'Phosphate binder; lowers high blood phosphate levels, reduces risk of heart disease & stroke.' },
+                { name: 'Sodasta-DS', img: 'medicine screenshots/SODASTA-DS.png', composition: 'Sodium Bicarbonate 1000 mg', packSize: '10 × 10 Tablets', indication: 'Prevents renal stones, renal tubular acidosis; increases urinary pH.' },
+                { name: 'Sodasta-500', img: 'medicine screenshots/SODASTA-500.png', composition: 'Sodium Bicarbonate 500 mg', packSize: '10 × 10 Tablets', indication: 'Prevents renal stones, renal tubular acidosis; increases urinary pH.' },
+                { name: 'Ketocut', img: 'medicine screenshots/KETOCUT.png', composition: 'Alpha Ketoanalogue Tablets', packSize: '10 × 10 Tablets', indication: 'Dietary supplement for CKD patients; controls CKD progression, hyperphosphatemia, hyperparathyroidism & blood pressure.' },
+                { name: 'Solacar D3-500', img: 'medicine screenshots/Solacar D3 500.png', composition: 'Calcium Carbonate & Vitamin D3', packSize: '', indication: 'Prevention & treatment of renal bone disease, hyperphosphatemia & hypocalcaemia in CKD.' },
+                { name: 'Renibus-Heal', img: 'medicine screenshots/Renibus-Heal.png', composition: 'Essential Vitamins, Selenium, Copper & Zinc (Softgel)', packSize: '10 × 10 Softgels', indication: 'CKD & dialysis patients; abnormal renal metabolism & nutritional deficiencies.' },
+            ],
+            cardiology: [
+                { name: 'Metclot 10/50', img: 'medicine screenshots/METCLOT 10-50.png', composition: 'Cilnidipine 10 mg + Metoprolol 50 mg', packSize: '', indication: 'Treatment of hypertension.' },
+                { name: 'Metclot 20/50', img: 'medicine screenshots/METCLOT 20-50.png', composition: 'Cilnidipine 20 mg + Metoprolol 50 mg', packSize: '', indication: 'Treatment of hypertension.' },
+            ],
+            gastroenterology: [
+                { name: 'Rantnix-40', img: 'medicine screenshots/Rantnix-40.png', composition: 'Pantoprazole Gastro-resistant Tablets IP', packSize: '', indication: 'Treatment of acid-related diseases such as heartburn, acid reflux, peptic ulcer disease.' },
+            ],
+            'critical-care': [
+                { name: 'Megusto-80', img: 'medicine screenshots/Megusto-80.png', composition: 'Megestrol Acetate Tablets IP', packSize: '3 × 10 Tablets', indication: 'Stimulates appetite & weight gain in renal failure, HIV/AIDS, cancer-associated anorexia/cachexia; treatment of breast & endometrial cancer.' },
+                { name: 'Febasta-40', img: 'medicine screenshots/Febasta-40.png', composition: 'Febuxostat 40 mg', packSize: '', indication: 'Prevention & treatment of gout; reduces uric acid levels.' },
+            ],
+            supplements: [
+                { name: 'LiFerric', img: 'medicine screenshots/LiFerric.png', composition: 'Liposomal Iron 30 mg + Folic Acid 300 mcg + Vit C 50 mg + Vit B12 0.75 mcg', packSize: '10 × 10 Tablets', indication: 'Iron deficiency anemia in CKD patients.' },
+                { name: 'LiFerric-15', img: 'medicine screenshots/LiFerric-15.png', composition: 'Liposomal Iron 15 mg + Folic Acid 300 mcg + Vit C 50 mg + Vit B12 0.75 mcg', packSize: '10 × 10 Tablets', indication: 'Iron deficiency anemia in CKD patients.' },
+                { name: 'Linaglu-5', img: 'medicine screenshots/Linaglu-5.png', composition: 'Linagliptin 5 mg', packSize: '10 × 10 Tablets', indication: 'Type-2 diabetes management; prevents kidney damage & related complications.' },
+            ],
+        };
+
+        const CATEGORY_LABELS = {
+            nephrology: 'Nephrology', cardiology: 'Cardiology',
+            gastroenterology: 'Gastroenterology', 'critical-care': 'Critical Care', supplements: 'Supplements & Hematology'
+        };
+
+        /* ── Render cards ── */
+        function buildCard(p, cat) {
+            const imgHtml = p.img
+                ? `<img src="${p.img}" alt="${p.name} packaging" loading="lazy" />`
+                : `<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`;
+            const packHtml = p.packSize ? `<div class="prod-card__pack">Pack: ${p.packSize}</div>` : '';
+            return `
+      <div class="prod-card" tabindex="0" role="button"
+           aria-label="View details for ${p.name}"
+           data-name="${p.name}" data-cat="${CATEGORY_LABELS[cat]}"
+           data-comp="${p.composition}" data-pack="${p.packSize || ''}"
+           data-ind="${p.indication}" data-img="${p.img || ''}">
+        <div class="prod-card__img-wrap">
+          ${imgHtml}
+          <div class="prod-card__overlay">
+            <span class="prod-card__overlay-label">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M20.188 10.934c.215.439.322.927.322 1.066 0 .139-.107.627-.322 1.066C19.236 15.007 15.888 18 12 18c-3.888 0-7.236-2.993-8.188-4.934A2.966 2.966 0 013.49 12c0-.139.107-.627.322-1.066C4.764 8.993 8.112 6 12 6c3.888 0 7.236 2.993 8.188 4.934z"/></svg>
+              View Details
+            </span>
+          </div>
+        </div>
+        <div class="prod-card__body">
+          <div class="prod-card__name">${p.name}</div>
+          <div class="prod-card__comp">${p.composition}</div>
+          <div class="prod-card__indication">${p.indication}</div>
+          ${packHtml}
+        </div>
+      </div>`;
+        }
+
+        /* render all grids */
+        Object.entries(PRODUCTS).forEach(([cat, items]) => {
+            const block = document.querySelector(`[data-category="${cat}"] .products-grid`);
+            if (block) block.innerHTML = items.map(p => buildCard(p, cat)).join('');
+        });
+
+        /* ── Filter logic ── */
+        function applyFilter(cat) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                const isActive = b.dataset.cat === cat;
+                b.classList.toggle('active', isActive);
+                b.setAttribute('aria-selected', isActive);
+            });
+            document.querySelectorAll('.category-block').forEach(block => {
+                if (cat === 'all' || block.dataset.category === cat) {
+                    block.style.display = '';
+                } else {
+                    block.style.display = 'none';
+                }
+            });
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => applyFilter(btn.dataset.cat));
+        });
+
+        /* check URL query param for pre-filter */
+        const urlParams = new URLSearchParams(window.location.search);
+        const qFilter = urlParams.get('cat');
+        if (qFilter) applyFilter(qFilter);
+
+        /* ── Modal logic ── */
+        const overlay = document.getElementById('prod-modal-overlay');
+        const modalClose = document.getElementById('modal-close');
+
+        function openModal(card) {
+            document.getElementById('modal-name').textContent = card.dataset.name;
+            document.getElementById('modal-cat').textContent = card.dataset.cat;
+            document.getElementById('modal-comp').textContent = card.dataset.comp;
+            document.getElementById('modal-ind').textContent = card.dataset.ind;
+            const packWrap = document.getElementById('modal-pack-wrap');
+            const packEl = document.getElementById('modal-pack');
+            if (card.dataset.pack) { packEl.textContent = card.dataset.pack; packWrap.style.display = ''; }
+            else { packWrap.style.display = 'none'; }
+            const imgEl = document.getElementById('modal-img');
+            imgEl.src = card.dataset.img || '';
+            imgEl.style.display = card.dataset.img ? '' : 'none';
+            document.getElementById('modal-img').parentElement.style.display = card.dataset.img ? '' : 'none';
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.products-section').forEach(sec => {
+            sec.addEventListener('click', e => {
+                const card = e.target.closest('.prod-card');
+                if (card) openModal(card);
+            });
+            sec.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    const card = e.target.closest('.prod-card');
+                    if (card) { e.preventDefault(); openModal(card); }
+                }
+            });
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+        /* ── Nav ── */
+        window.addEventListener('scroll', () => {
+            document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 20);
+        });
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        hamburger.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
+</body>
+
+</html>

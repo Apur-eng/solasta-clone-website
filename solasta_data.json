@@ -1,0 +1,250 @@
+{
+  "company": {
+    "name": "Solasta Life Sciences Pvt. Ltd.",
+    "tagline": "Committed for healthier life",
+    "positioning": "Super specialty pharmaceutical company with integrated patient care approach.",
+    "therapeuticAreas": [
+      "Nephrology",
+      "Urology",
+      "Cardiology",
+      "Gastroenterology",
+      "Critical Care"
+    ],
+    "manufacturing": "Ultra-modern WHO GMP certified facilities compliant with international standards.",
+    "contact": {
+      "address": "3013/2A, 1st Floor, Ranjit Nagar, New Delhi – 110008",
+      "email": "info@solastalifesciences.com",
+      "mobile": "+91 9569375334"
+    }
+  },
+  "design_notes": {
+    "header": {
+      "layout": "Logo left, navigation right",
+      "navigation": [
+        "Home",
+        "About Us",
+        "Products",
+        "Career",
+        "Contact Us"
+      ]
+    },
+    "home_page_sections": [
+      {
+        "name": "Original Hero Banner",
+        "description": "Abstract medical/tech overlays with glowing nodes and connecting lines. Doctor/researcher faintly visible in background."
+      },
+      {
+        "name": "Welcome Section",
+        "description": "Split layout. Image of doctor holding stethoscope on left. Bold 'Welcome to Solasta Life Sciences' headline and description text on right."
+      },
+      {
+        "name": "Value Blocks",
+        "description": "Colored rectangular blocks for 'Quality' (bright blue background) and 'Responsibility' (dark slate grey background) with white text."
+      },
+      {
+        "name": "Why Choose Us",
+        "description": "Split section. Left side: Dark grey background with white text list. Right side: Top-down vibrant image of various pills and capsules on a light yellow background."
+      },
+      {
+        "name": "Our Products Preview",
+        "description": "Centered 'Our Products' headline. Grid layout of product cards. Cards have clean white backgrounds, subtle shadows, product packaging image, bold title, composition, pack size, and indication paragraph."
+      },
+      {
+        "name": "Products Page (Redesign Requirements)",
+        "description": "Structure: Divide medicines into therapeutic categories (Cardiology, Nephrology, Gastroenterology, Critical Care, Supplements/Vitamins). Layout: 3 per row (desktop), 2 per row (tablet), 1 per row (mobile). Equal-height cards. Minimal design (white bg + soft shadows). Filter tabs at top instantly swap the grid content (Option A). Cards display product image (simple premium box), name, 1-2 line summary. Interaction: On hover, card elevates slightly and opens a centered modal box over the page background containing the full description (no full-screen click required)."
+      }
+    ]
+  },
+  "pages": {
+    "home": {
+      "welcome": {
+        "headline": "Welcome to Solasta Life Sciences",
+        "description": "Solasta Life sciences Pvt. Ltd is a super specialty pharmaceuticals company with an integrated approach to patient care & human welfare. We emerged as a leader in selected areas like Nephrology, Urology, Cardiology, Gastroenterology and Critical Care. We are committed to challenging the unmet medical and societal needs through a comprehensive pharmaceutical value chain in Pan India. We focus on customer satisfaction in terms of quality & services by innovative drug delivery system. We are a team of strong and experienced professionals who have been associated with the super specialty business for about 2 decades. Our products are manufactured at ultra-modern WHO GMP certified facilities which are at par with international standards."
+      },
+      "quality": {
+        "headline": "Quality",
+        "description": "At Solasta Lifesciences, we are committed to provide world class quality and services of our products to the society at affordable prices."
+      },
+      "responsibility": {
+        "headline": "Responsibility",
+        "description": "We are committed to work on best treatment options, healthcare products & services to the society."
+      },
+      "whyChooseUs": {
+        "headline": "Why Choose Us?",
+        "intro": "A quality, affordability and best service of our products has always reminded a prime contributor in the growth of our organization. We focus on...",
+        "points": [
+          "Optimal customer satisfaction.",
+          "Well laid out marketing network.",
+          "Timely and safe delivery of our products.",
+          "Committed for healthier life and growing needs of our community.",
+          "Respect people and their contribution with highest standards of professionalism."
+        ]
+      }
+    },
+    "products": {
+      "categories": [
+        {
+          "name": "Nephrology",
+          "items": [
+            {
+              "name": "Torasta-10",
+              "composition": "Torsemide 10 mg",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Treatment of edema, hypertension, renal & hepatic disease."
+            },
+            {
+              "name": "Torasta-20",
+              "composition": "Torsemide 20 mg",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Treatment of edema, hypertension, renal & hepatic disease."
+            },
+            {
+              "name": "Torasta-40",
+              "composition": "Torsemide 40 mg",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Treatment of edema, hypertension, renal & hepatic disease."
+            },
+            {
+              "name": "Torasta-100",
+              "composition": "Torsemide 100 mg",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Treatment of edema, hypertension, renal & hepatic disease."
+            },
+            {
+              "name": "Sevasta-400",
+              "composition": "Sevelamer Carbonate 400 mg",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Non-absorbed phosphate binder; lowers high blood phosphate levels, reduces risk of heart disease & stroke, maintains bone health."
+            },
+            {
+              "name": "Sevasta-800",
+              "composition": "Sevelamer Carbonate 800 mg",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Phosphate binder; lowers high blood phosphate levels, reduces risk of heart disease & stroke."
+            },
+            {
+              "name": "Sodasta-DS",
+              "composition": "Sodium Bicarbonate 1000 mg",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Prevents renal stones, renal tubular acidosis; increases urinary pH."
+            },
+            {
+              "name": "Sodasta-500",
+              "composition": "Sodium Bicarbonate 500 mg",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Prevents renal stones, renal tubular acidosis; increases urinary pH."
+            },
+            {
+              "name": "Ketocut",
+              "composition": "Alpha Ketoanalogue Tablets",
+              "packSize": "10 x 10 Tablets",
+              "indication": "Dietary supplement for CKD patients; controls CKD progression, hyperphosphatemia, hyperparathyroidism & blood pressure."
+            },
+            {
+              "name": "Solacar D3-500",
+              "composition": "Calcium Carbonate & Vitamin D3",
+              "indication": "Prevention & treatment of renal bone disease, hyperphosphatemia & hypocalcaemia in CKD."
+            },
+            {
+              "name": "Renibus-Heal",
+              "composition": "Essential Vitamins, Selenium, Copper & Zinc (Softgel Capsules)",
+              "indication": "CKD & dialysis patients; abnormal renal metabolism & nutritional deficiencies."
+            }
+          ]
+        },
+        {
+          "name": "Cardiology",
+          "items": [
+            {
+              "name": "Metclot 10/50",
+              "composition": "Cilnidipine 10 mg + Metoprolol 50 mg",
+              "indication": "Treatment of hypertension."
+            },
+            {
+              "name": "Metclot 20/50",
+              "composition": "Cilnidipine 20 mg + Metoprolol 50 mg",
+              "indication": "Treatment of hypertension."
+            }
+          ]
+        },
+        {
+          "name": "Gastroenterology",
+          "items": [
+            {
+              "name": "Rantnix-40",
+              "composition": "Pantoprazole Gastro-resistant Tablets IP",
+              "indication": "Treatment of acid-related diseases such as heartburn, acid reflux, peptic ulcer disease."
+            }
+          ]
+        },
+        {
+          "name": "Hematology / Supplements",
+          "items": [
+            {
+              "name": "LiFerric",
+              "composition": "Liposomal Iron (Ferric Pyrophosphate) 30 mg + Folic Acid 300 mcg + Vitamin C 50 mg + Vitamin B12 0.75 mcg",
+              "indication": "Iron deficiency anemia in CKD patients."
+            },
+            {
+              "name": "LiFerric-15",
+              "composition": "Liposomal Iron (Ferric Pyrophosphate) 15 mg + Folic Acid 300 mcg + Vitamin C 50 mg + Vitamin B12 0.75 mcg",
+              "indication": "Iron deficiency anemia in CKD patients."
+            },
+            {
+              "name": "Linaglu-5",
+              "composition": "Linagliptin 5 mg",
+              "indication": "Type-2 diabetes management; prevents kidney damage & related complications."
+            }
+          ]
+        },
+        {
+          "name": "Critical Care",
+          "items": [
+            {
+              "name": "Megusto-80",
+              "composition": "Megestrol Acetate Tablets IP",
+              "indication": "Stimulates appetite & weight gain in renal failure, HIV/AIDS, cancer-associated anorexia/cachexia; treatment of breast & endometrial cancer."
+            },
+            {
+              "name": "Febasta-40",
+              "composition": "Febuxostat 40 mg",
+              "indication": "Prevention & treatment of gout; reduces uric acid levels."
+            }
+          ]
+        }
+      ]
+    },
+    "about": {
+      "vision": "To become one of the most honored and admired global healthcare company with best treatment options to medical fraternity.",
+      "mission": "Focus on customer satisfaction in terms of quality and services by innovative drug delivery system.",
+      "coreValues": [
+        "Integrity",
+        "Unity",
+        "Safety",
+        "Quality",
+        "Affordability",
+        "Transparency",
+        "Responsibility"
+      ]
+    },
+    "careers": {
+      "headline": "Careers at Solasta",
+      "description": "We hire exceptionally talented individuals and ensure they are nurtured professionally. Our multi-dimensional work environment offers high growth opportunities through challenging roles with clear responsibilities and the opportunity to work and learn through a variety of assignments.",
+      "formFields": [
+        "Name",
+        "Mobile Number",
+        "Email",
+        "Qualification",
+        "Work Experience",
+        "Message",
+        "Resume Upload"
+      ]
+    },
+    "contact": {
+      "headline": "Let’s Get in Touch",
+      "email": "info@solastalifesciences.com",
+      "phone": "+91 9569375334",
+      "address": "3013/2A, 1st Floor, Ranjit Nagar, New Delhi – 110008"
+    }
+  }
+}

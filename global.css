@@ -692,3 +692,7 @@ p {
         justify-content: center;
     }
 }
+
+
+
+/* AOS (Animate On Scroll) is loaded via CDN in each HTML page */

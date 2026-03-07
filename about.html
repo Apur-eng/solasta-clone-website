@@ -234,6 +234,39 @@
             color: rgba(255, 255, 255, 0.60);
         }
 
+        /* ── CTA Panel ── */
+        .cta-panel__inner {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 60%, #f0fdf4 100%);
+            border-radius: 28px;
+            padding: 72px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+            border: 1px solid rgba(14, 165, 233, 0.14);
+            box-shadow: 0 8px 40px rgba(14, 165, 233, 0.10);
+        }
+
+        .cta-panel__text h2 {
+            margin-bottom: 12px;
+            margin-top: 0;
+        }
+
+        .cta-panel__text p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--slate-muted);
+            max-width: 480px;
+            margin-top: 12px;
+        }
+
+        .cta-panel__btns {
+            display: flex;
+            gap: 16px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
         @media (max-width: 1024px) {
 
             .about-intro__inner,
@@ -252,6 +285,17 @@
             .about-stats__inner {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            .cta-panel__inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 32px;
+                padding: 48px 40px;
+            }
+
+            .cta-panel__btns {
+                justify-content: center;
+            }
         }
 
         @media (max-width: 768px) {
@@ -263,6 +307,20 @@
 
             .values__inner {
                 padding: 0 20px;
+            }
+
+            .cta-panel__inner {
+                padding: 40px 24px;
+            }
+
+            .cta-panel__btns {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-panel__btns a {
+                width: 100%;
+                justify-content: center;
             }
         }
     </style>
@@ -300,7 +358,7 @@
     </nav>
 
     <!-- PAGE HERO -->
-    <div class="page-hero" style="padding-top:120px;padding-bottom:60px;">
+    <div class="page-hero">
         <div class="page-hero__eyebrow"><span class="section-eyebrow">Our Story</span></div>
         <h1 class="page-hero__title"
             style="font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--navy);">About
@@ -429,16 +487,14 @@
 
     <!-- CTA -->
     <section class="section" style="padding:72px 0;">
-        <div style="max-width:1240px;margin:0 auto;padding:0 40px;">
-            <div class="cta-panel__inner"
-                style="background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 60%,#f0fdf4 100%);border-radius:28px;padding:72px 80px;display:flex;align-items:center;justify-content:space-between;gap:48px;border:1px solid rgba(14,165,233,0.14);box-shadow:0 8px 40px rgba(14,165,233,0.10);">
-                <div>
+        <div style="max-width:1240px;margin:0 auto;padding:0 20px;">
+            <div class="cta-panel__inner">
+                <div class="cta-panel__text">
                     <h2>Ready to work with Solasta?</h2>
-                    <p style="font-size:0.95rem;color:var(--slate-muted);max-width:480px;margin-top:12px;">Explore our
-                        pharmaceutical portfolio or reach out to learn about partnership and distribution opportunities.
-                    </p>
+                    <p>Explore our pharmaceutical portfolio or reach out to learn about partnership and distribution
+                        opportunities.</p>
                 </div>
-                <div style="display:flex;gap:16px;flex-shrink:0;flex-wrap:wrap;">
+                <div class="cta-panel__btns">
                     <a href="products.html" class="btn-primary">View Products</a>
                     <a href="contact.html" class="btn-outline">Contact Us</a>
                 </div>

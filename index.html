@@ -425,7 +425,13 @@
         /* (All hero styles are inlined below in the <style> block
     inherited / replicated from hero.html) */
 
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━
+   RESPONSIVE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
         @media (max-width: 1024px) {
+
+            /* Welcome */
             .welcome__inner {
                 grid-template-columns: 1fr;
             }
@@ -438,23 +444,32 @@
                 padding: 52px 40px;
             }
 
+            /* Pillars */
             .pillars__grid {
                 grid-template-columns: 1fr;
             }
 
+            /* Why */
             .why__inner {
                 grid-template-columns: 1fr;
                 gap: 48px;
             }
 
+            .why__visual {
+                height: 320px;
+            }
+
+            /* Areas */
             .areas__grid {
                 grid-template-columns: repeat(3, 1fr);
             }
 
+            /* Stats */
             .stats__inner {
                 grid-template-columns: repeat(2, 1fr);
             }
 
+            /* CTA */
             .cta-panel__inner {
                 flex-direction: column;
                 text-align: center;
@@ -466,12 +481,77 @@
         }
 
         @media (max-width: 768px) {
-            .areas__grid {
-                grid-template-columns: repeat(2, 1fr);
+
+            /* Welcome */
+            .welcome__inner {
+                grid-template-columns: 1fr;
             }
 
+            .welcome__img-wrap {
+                height: 260px;
+            }
+
+            .welcome__content {
+                padding: 36px 20px;
+            }
+
+            /* Pillars */
+            .pillars__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar {
+                padding: 36px 28px;
+            }
+
+            /* Why */
+            .why__inner {
+                padding: 0 20px;
+                gap: 32px;
+            }
+
+            .why__visual {
+                height: 240px;
+            }
+
+            /* Therapeutic areas */
+            .areas__inner {
+                padding: 0 20px;
+            }
+
+            .areas__grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            /* Stats */
+            .stats__inner {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 20px;
+                gap: 24px;
+            }
+
+            /* CTA */
             .cta-panel__inner {
-                padding: 48px 32px;
+                padding: 40px 24px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cta-panel__btns {
+                justify-content: center;
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .areas__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats__inner {
+                grid-template-columns: 1fr 1fr;
             }
         }
     </style>
@@ -826,6 +906,131 @@
             gap: 14px;
             flex-wrap: wrap;
             margin-top: 20px;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   HERO RESPONSIVE OVERRIDES
+   These must come AFTER the hero base styles above
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+        @media (max-width: 1024px) {
+            .hero__inner {
+                padding: 64px 28px 48px;
+            }
+
+            .hero__body {
+                justify-content: center;
+                gap: 32px;
+            }
+
+            .hero__dna-col {
+                width: 100%;
+                opacity: 0.2;
+                -webkit-mask-image: none;
+                mask-image: none;
+            }
+
+            .hero__headline-row {
+                margin-bottom: 36px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .hero__content-col {
+                width: 100%;
+                flex: 0 0 100%;
+                padding-left: 0;
+                text-align: center;
+                max-width: 680px;
+                margin: 0 auto;
+            }
+
+            .hero__h1 {
+                font-size: clamp(2.2rem, 7vw, 3.5rem);
+            }
+
+            .hero__trust {
+                justify-content: center;
+            }
+
+            .hero__search-tags {
+                justify-content: center;
+            }
+
+            .hero__ctas {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            /* Completely hide the chips — they have absolute positioning
+               that causes horizontal overflow on narrow screens */
+            .hero__chip {
+                display: none !important;
+            }
+
+            .hero__inner {
+                padding: 100px 16px 40px;
+            }
+
+            .hero__h1 {
+                font-size: clamp(2rem, 9vw, 2.5rem);
+            }
+
+            .hero__eyebrow {
+                font-size: 0.65rem;
+                padding: 5px 12px 5px 8px;
+                letter-spacing: 0.07em;
+            }
+
+            .hero__subline {
+                font-size: 0.85rem;
+            }
+
+            .hero__desc-card {
+                padding: 18px 16px;
+            }
+
+            .hero__search-card {
+                padding: 18px 16px;
+            }
+
+            .hero__trust-item {
+                font-size: 0.72rem;
+            }
+
+            .hero__search-btn {
+                padding: 0 14px;
+                font-size: 0.82rem;
+            }
+
+            .hero__ctas {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero__inner {
+                padding: 90px 12px 32px;
+            }
+
+            .hero__search-row {
+                flex-direction: column;
+            }
+
+            .hero__search-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 12px;
+            }
+
+            .hero__h1 {
+                font-size: clamp(1.8rem, 10vw, 2.2rem);
+            }
         }
     </style>
 </head>
